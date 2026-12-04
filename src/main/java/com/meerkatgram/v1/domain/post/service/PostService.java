@@ -26,9 +26,14 @@ public class PostService {
         List<Post> result = postMapper.pagination(offset, limit + 1);
         boolean hasNext = result.size() > limit;
 
-        PostPaginationResponseDTO postPaginationResponseDTO =
-            new PostPaginationResponseDTO(result, page, hasNext);
-
-        return postPaginationResponseDTO;
+        // List.subList(fromIdx, toIndex): 해당 리스트의 fromIdx부터 toIndex 앞까지 잘라서 반환하는 메소드
+        // 만약 없는 인덱스를 전달해주면, 예외가 발생한다.
+        // 마지막 페이지 일 경우네는 subList()를 하지 않고, DB 조회 결과를 그대로 사용
+        // return PostPaginationResponseDTO.from(result.subList(0, Math.min(result.size(), limit)), page, hasNext);
+        return PostPaginationResponseDTO.from(
+            hasNext ? result.subList(0, limit) : result,
+            page,
+            hasNext
+        );
     }
 }
