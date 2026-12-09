@@ -5,10 +5,12 @@ import com.meerkatgram.v1.domain.post.response.PostPaginationResponseDTO;
 import com.meerkatgram.v1.domain.post.service.PostService;
 import com.meerkatgram.v1.global.response.GlobalResponseDTO;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,5 +27,12 @@ public class PostController {
         return ResponseEntity
             .status(HttpStatus.OK)
             .body(GlobalResponseDTO.success(result));
+    }
+
+    @GetMapping("/{id}")
+    public String show(
+       @Min(value = 1) @PathVariable Long id
+    ) {
+        return String.format("게시글 상세: %d", id);
     }
 }
