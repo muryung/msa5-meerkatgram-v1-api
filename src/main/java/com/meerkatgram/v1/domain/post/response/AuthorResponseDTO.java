@@ -13,6 +13,6 @@ public record AuthorResponseDTO(
             return null;
         }
 
-        return new AuthorResponseDTO(author.getId(), author.getNickname(), author.getNickname());
+        return new AuthorResponseDTO(author.getId(), author.getNickname(), author.getProfile());
     }
 }
