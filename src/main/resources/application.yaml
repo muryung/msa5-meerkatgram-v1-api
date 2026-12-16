@@ -53,3 +53,8 @@ jwt:
   header-key: Authorization
   scheme: Bearer
   secret: ${JWT_SECRET}
+
+# CORS
+cors:
+  allowed-origins:
+    - http://localhost:5173
