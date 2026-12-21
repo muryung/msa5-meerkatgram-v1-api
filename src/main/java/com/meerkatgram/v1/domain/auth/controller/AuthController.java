@@ -4,7 +4,10 @@ import com.meerkatgram.v1.domain.auth.request.LoginRequestDTO;
 import com.meerkatgram.v1.domain.auth.response.AuthResponseDTO;
 import com.meerkatgram.v1.domain.auth.service.AuthService;
 import com.meerkatgram.v1.global.cookie.CookieManager;
+import com.meerkatgram.v1.global.error.constant.CustomErrorCode;
+import com.meerkatgram.v1.global.error.custom.BusinessException;
 import com.meerkatgram.v1.global.response.GlobalResponseDTO;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -31,5 +34,23 @@ public class AuthController {
         cookieManager.setRefreshTokenCookie(response, result.refreshToken());
 
         return ResponseEntity.ok(GlobalResponseDTO.success(result));
+    }
+
+    @PostMapping("/reissue-token")
+    public ResponseEntity<GlobalResponseDTO<AuthResponseDTO>> reissue(
+        HttpServletRequest request,
+        HttpServletResponse response
+    ) {
+        // 쿠키에서 리프레시 토큰 획득
+        String refreshToken = cookieManager.getRefreshToken(request)
+            .orElseThrow(() -> new BusinessException(CustomErrorCode.INVALID_TOKEN_ERROR, "리프레시 토큰 없음"));
+
+        // 서비스 호출
+        AuthResponseDTO result = authService.reissue(refreshToken);
+
+        // 리프레시 토큰 쿠키에 저장
+        cookieManager.setRefreshTokenCookie(response, result.refreshToken());
+
+        return ResponseEntity.ok(GlobalResponseDTO.success((result)));
     }
 }
