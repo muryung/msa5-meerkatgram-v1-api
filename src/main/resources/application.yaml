@@ -63,3 +63,12 @@ cors:
 cookie:
   secure: false
   refresh-token-name: refresh-token
+
+# MinIO
+minio:
+  minio-endpoint: https://minio.api.meerkat.p-e.kr
+  minio-bucket: meerkat
+  minio-access-key: ${MINIO_ACCESS_KEY}
+  minio-secret-key: ${MINIO_SECRET_KEY}
+  minio-profile-path: /cmr/profiles
+  minio-image-path: /cmr/posts
