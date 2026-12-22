@@ -14,6 +14,10 @@ public record GlobalResponseDTO<T>(
         return new GlobalResponseDTO<>(SUCCESS_CODE, SUCCESS_MESSAGE, payload);
     }
 
+    public static GlobalResponseDTO<Void> success() {
+        return success(null);
+    }
+
     public static GlobalResponseDTO<Void> error(CustomErrorCode customErrorCode) {
         return new GlobalResponseDTO<>(customErrorCode.getCode(), customErrorCode.name(), null);
     }
