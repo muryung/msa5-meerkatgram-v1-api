@@ -10,7 +10,13 @@ import java.util.Optional;
 public interface UserMapper {
     Optional<User> findByEmail(@Param("email") String email);
 
+    Optional<User> findByEmailWithDeleted(@Param("email") String email);
+
+    Optional<User> findByNicknameWithDeleted(@Param("nickname") String nickname);
+
     Optional<User> findById(@Param("id") long id);
+
+    int insert(User user);
 
     int updateRefreshToken(@Param("id") long id, @Param("refreshToken") String refreshToken);
 
