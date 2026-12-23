@@ -1,4 +1,4 @@
-package com.merrkatgram.v1;
+package com.meerkatgram.v1;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
